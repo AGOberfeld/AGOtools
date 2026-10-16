@@ -41,7 +41,7 @@ plotThemeAGO <- function(base_size=12, base_family="Arial",...) {
          strip.background = element_blank(),
          strip.text = element_text(face="bold")
        ),
-       scale_shape_manual(values = c(15, 1, 17, 5,2,5,7)) # set default sequence of shapes
+       scale_shape_manual(values = c(15, 1, 17, 5,2,5,7,0,3,4,6,8,9,10,11,12,13,14,16,18,19,20,21,21,22,23,24)) # set default sequence of shapes
   )
 
 }

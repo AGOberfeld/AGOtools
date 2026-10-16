@@ -21,6 +21,7 @@
 cvGroupRep.glmnet<-function(dataset,glmFormulaString,family,standardize=TRUE,alpha=1,nfolds=10,nCVruns=1,
                             idVarString=NULL,type.measure,seedX=4444,...)
 {
+  # ... arguments passed to cv.glmnet() (e.g. relax=T)
   #define design matrix, without intercept term (column 1)
   X <- model.matrix(as.formula(glmFormulaString), data=dataset)[,-1]
   #and the outcome variable: extract DVstring from glmFormula
