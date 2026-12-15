@@ -11,6 +11,7 @@
 #' @param imgPath path to save the image, default is current working directory
 #' @param showInViewer whether to show the image in the RStudio viewer pane (when calling from interactive R session)
 #' @param includeInHTML whether to include the image in the HTML output when knitting
+#' @param outWidth  to set size in HTML output, default = %70%"
 #' @param ... optional  parameters passed to ggsave_fitmax()
 #'
 #' @return list(img,fname). img: the saved image, fName: the file name of the saved image
@@ -28,6 +29,7 @@ pShawe=function(gObj,maxwidth=16,
                 imgPath=getwd(),
                 showInViewer=TRUE,
                 includeInHTML=TRUE,
+                outWidth="70%",
                 ...) {
   fName=file.path(imgPath,paste0(deparse(substitute(gObj)),fnSuffix,'.',device)) #filename = plot object name plus suffix
 
@@ -41,7 +43,8 @@ pShawe=function(gObj,maxwidth=16,
                             ...)
 
 
-  img=image_read(fName)
+
+  img=magick::image_read(fName)
 
   # In interactive RStudio session: show img in viewer pane, if showInViewer=T
 
@@ -51,7 +54,8 @@ pShawe=function(gObj,maxwidth=16,
 
   # When knitting: include img in HTML (if includeInHTML=T) so that pShawe can be called in a loop/function, requires results='asis' in chunk options,
   if (!interactive() && includeInHTML) {
-    cat("![](",fName,")")
+    cat("![](",fName,"){width=",outWidth,"}")
+    # cat("![](plot.png){width=70%}\n\n")
     cat("\n\n")
     # invisible(capture.output(print(img)))
   }

@@ -15,6 +15,7 @@ pShawe(
   imgPath = getwd(),
   showInViewer = TRUE,
   includeInHTML = TRUE,
+  outWidth = "70\%",
   ...
 )
 }
@@ -38,6 +39,8 @@ pShawe(
 \item{showInViewer}{whether to show the image in the RStudio viewer pane (when calling from interactive R session)}
 
 \item{includeInHTML}{whether to include the image in the HTML output when knitting}
+
+\item{outWidth}{to set size in HTML output, default = \%70\%"}
 
 \item{...}{optional  parameters passed to ggsave_fitmax()}
 }
